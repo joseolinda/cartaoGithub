@@ -1,0 +1,108 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #1a1a1d, #0d0d0f);
+  color: #eaeaea;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 2rem;
+  transition: background 0.3s ease;
+}
+
+/* Campo de entrada */
+#user {
+  background-color: #1f2937;
+  color: #e5e7eb;
+  border: 2px solid #374151;
+  border-radius: 10px;
+  padding: 0.8rem 1.2rem;
+  font-size: 1.1rem;
+  width: 350px;
+  max-width: 90%;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0 2px transparent;
+}
+
+#user::placeholder {
+  color: #9ca3af;
+}
+
+#user:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 8px #3b82f6;
+  background-color: #111827;
+}
+
+#card {
+  background-color: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  margin-top: 2rem;
+  padding: 2rem;
+  width: 350px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+#card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#card img {
+  border-radius: 50%;
+  margin-top: 1rem;
+  width: 120px;
+  height: 120px;
+  border: 3px solid #3b82f6;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+#card img:hover {
+  transform: scale(1.1);
+  border-color: #60a5fa;
+}
+
+#card p {
+  margin: 0.8rem 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #d1d5db;
+}
+
+#card p:first-child {
+  font-weight: 600;
+  color: #f9fafb;
+  font-size: 1.2rem;
+}
+
+#card.loading::after {
+  content: "Carregando...";
+  display: block;
+  color: #9ca3af;
+  font-style: italic;
+  margin-top: 1rem;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
